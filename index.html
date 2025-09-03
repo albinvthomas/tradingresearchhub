@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options & Forex Trading: An Interactive Research Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Finance -->
+    <!-- Application Structure Plan: The application is designed as a single-page educational journey, organized into thematic sections. This non-linear structure allows users to either follow a logical learning path (from Introduction to Next Steps) or jump directly to topics of interest via the sticky navigation. The core idea is to introduce the two main subjects (Options & Forex), compare them directly, visualize their abstract risk profiles, and then provide a practical guide to getting started. This is more user-friendly than a dense, linear document because it breaks down complex information into digestible, interactive chunks (e.g., tabs, accordions, an interactive chart), facilitating better understanding and retention. -->
+    <!-- Visualization & Content Choices: 
+        - Introduction: Simple text blocks to orient the user. Goal: Inform. Method: HTML text.
+        - Core Concepts: A tabbed interface to separate Options and Forex, with accordions for detailed topics. Goal: Organize & Inform. Interaction: Click tabs and accordion headers. Method: HTML/JS. This prevents information overload.
+        - Comparison: An HTML table for direct comparison of key attributes. Goal: Compare. Interaction: Hover effects for clarity. Method: HTML/CSS. This offers a quick, scannable overview.
+        - Risk Visualization: An interactive line chart to dynamically display risk/reward profiles. Goal: Explain Relationships. Interaction: User selects a trading scenario from a dropdown, and the chart updates. Method: Chart.js/Canvas. This makes an abstract, crucial concept tangible and easy to grasp.
+        - Getting Started: A visual step-by-step guide. Goal: Organize & Instruct. Presentation: Styled HTML/CSS flexbox to create a process flow diagram. This provides a clear, actionable path for beginners.
+        - Glossary: A searchable list of terms. Goal: Inform. Interaction: Real-time filtering via a search input. Method: JS DOM manipulation. This serves as a quick reference tool.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #3f3c3a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+        }
+        .nav-link {
+            transition: color 0.2s, border-bottom-color 0.2s;
+        }
+        .nav-link.active {
+            color: #4f46e5;
+            border-bottom-color: #4f46e5;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-gray-800">Trading Research Hub</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#intro" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Introduction</a>
+                        <a href="#concepts" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Core Concepts</a>
+                        <a href="#comparison" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Comparison</a>
+                        <a href="#risk" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Risk Visualized</a>
+                        <a href="#next-steps" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Next Steps</a>
+                        <a href="#glossary" class="nav-link text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Glossary</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <section id="intro" class="text-center scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">An Introduction to Options & Forex Trading</h2>
+            <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-600">Welcome to your interactive guide for exploring two of the most dynamic financial markets: stock options and foreign exchange (forex). This tool is designed to help you understand the fundamental nature of each, compare their key characteristics, and visualize the potential risks and rewards involved. Whether you're a complete beginner or looking to expand your trading knowledge, this guide provides a structured path to learning.</p>
+        </section>
+
+        <section id="concepts" class="mt-16 md:mt-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Core Concepts</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-gray-600">This section breaks down the essential building blocks of options and forex trading. Use the tabs below to switch between the two topics and explore the foundational ideas that define each market. Understanding these concepts is the first step toward navigating the trading landscape.</p>
+            </div>
+            
+            <div>
+                <div class="flex justify-center border-b border-gray-200">
+                    <button id="tab-options" class="px-6 py-3 text-lg font-semibold text-indigo-600 border-b-2 border-indigo-600 focus:outline-none">Options</button>
+                    <button id="tab-forex" class="px-6 py-3 text-lg font-semibold text-gray-500 focus:outline-none">Forex</button>
+                </div>
+
+                <div id="content-options" class="mt-8">
+                    <div class="space-y-4 max-w-4xl mx-auto">
+                        <div class="accordion-item bg-white rounded-lg shadow-sm">
+                            <button class="accordion-header w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 rounded-lg">
+                                What are Stock Options?
+                                <span class="transform transition-transform duration-300 text-indigo-500 text-2xl">&#43;</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 pt-0 text-gray-600">Stock options are contracts that give the owner the right, but not the obligation, to buy or sell an underlying stock at a specified price (the strike price) on or before a certain date (the expiration date). They are a type of derivative, meaning their value is derived from the value of another asset—in this case, a stock.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white rounded-lg shadow-sm">
+                            <button class="accordion-header w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 rounded-lg">
+                                Call vs. Put Options
+                                <span class="transform transition-transform duration-300 text-indigo-500 text-2xl">&#43;</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 pt-0 text-gray-600"><strong class="font-semibold text-gray-700">Call Option:</strong> Gives the holder the right to BUY a stock at the strike price. Traders buy calls when they are bullish and expect the stock's price to rise.<br><strong class="font-semibold text-gray-700">Put Option:</strong> Gives the holder the right to SELL a stock at the strike price. Traders buy puts when they are bearish and expect the stock's price to fall.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white rounded-lg shadow-sm">
+                            <button class="accordion-header w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 rounded-lg">
+                                Key Terms: Strike, Expiration, Premium
+                                <span class="transform transition-transform duration-300 text-indigo-500 text-2xl">&#43;</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 pt-0 text-gray-600"><strong class="font-semibold text-gray-700">Strike Price:</strong> The set price at which an option holder can buy or sell the stock.<br><strong class="font-semibold text-gray-700">Expiration Date:</strong> The date by which the option must be exercised or it becomes worthless.<br><strong class="font-semibold text-gray-700">Premium:</strong> The price of the option contract itself, paid by the buyer to the seller (writer) of the option.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-forex" class="mt-8 hidden">
+                    <div class="space-y-4 max-w-4xl mx-auto">
+                        <div class="accordion-item bg-white rounded-lg shadow-sm">
+                            <button class="accordion-header w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 rounded-lg">
+                                What is Forex Trading?
+                                <span class="transform transition-transform duration-300 text-indigo-500 text-2xl">&#43;</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 pt-0 text-gray-600">Forex (Foreign Exchange) trading is the act of simultaneously buying one currency while selling another. Currencies are traded in pairs (e.g., EUR/USD). Traders speculate on whether one currency's value will rise or fall against another. It's the largest and most liquid financial market in the world.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white rounded-lg shadow-sm">
+                            <button class="accordion-header w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 rounded-lg">
+                                Currency Pairs: Major, Minor, Exotic
+                                <span class="transform transition-transform duration-300 text-indigo-500 text-2xl">&#43;</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 pt-0 text-gray-600"><strong class="font-semibold text-gray-700">Major Pairs:</strong> Involve the US Dollar (USD) and are the most traded (e.g., EUR/USD, USD/JPY).<br><strong class="font-semibold text-gray-700">Minor Pairs (Crosses):</strong> Do not involve the USD but include other major currencies (e.g., EUR/GBP, AUD/JPY).<br><strong class="font-semibold text-gray-700">Exotic Pairs:</strong> A major currency paired with one from an emerging economy (e.g., USD/TRY).</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white rounded-lg shadow-sm">
+                            <button class="accordion-header w-full text-left p-5 flex justify-between items-center font-semibold text-gray-800 hover:bg-gray-50 rounded-lg">
+                                Key Terms: Pip, Leverage, Spread
+                                <span class="transform transition-transform duration-300 text-indigo-500 text-2xl">&#43;</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 pt-0 text-gray-600"><strong class="font-semibold text-gray-700">Pip (Percentage in Point):</strong> The smallest unit of price movement in a currency pair.<br><strong class="font-semibold text-gray-700">Leverage:</strong> Allows traders to control a large position with a small amount of capital. It magnifies both profits and losses.<br><strong class="font-semibold text-gray-700">Spread:</strong> The difference between the buy (ask) and sell (bid) price of a currency pair; it's the primary cost of trading.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="mt-16 md:mt-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Side-by-Side Comparison</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-gray-600">How do options and forex truly stack up against each other? This table provides a clear, concise comparison across the most important factors for traders, from market hours to potential risks. Use this to quickly understand their fundamental differences.</p>
+            </div>
+            <div class="max-w-5xl mx-auto overflow-x-auto">
+                <table class="w-full text-left bg-white shadow-md rounded-lg">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-4 md:p-6 text-sm font-semibold text-gray-600 uppercase tracking-wider">Feature</th>
+                            <th class="p-4 md:p-6 text-sm font-semibold text-gray-600 uppercase tracking-wider">Options Trading</th>
+                            <th class="p-4 md:p-6 text-sm font-semibold text-gray-600 uppercase tracking-wider">Forex Trading</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4 md:p-6 font-medium text-gray-800">Underlying Asset</td>
+                            <td class="p-4 md:p-6 text-gray-600">Individual stocks, ETFs, or indices</td>
+                            <td class="p-4 md:p-6 text-gray-600">Currency pairs</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4 md:p-6 font-medium text-gray-800">Market Hours</td>
+                            <td class="p-4 md:p-6 text-gray-600">Tied to specific stock exchange hours (e.g., 9:30 AM - 4:00 PM ET for US stocks)</td>
+                            <td class="p-4 md:p-6 text-gray-600">24 hours a day, 5 days a week</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4 md:p-6 font-medium text-gray-800">Leverage</td>
+                            <td class="p-4 md:p-6 text-gray-600">Inherent leverage (one contract controls 100 shares), but no borrowed funds</td>
+                            <td class="p-4 md:p-6 text-gray-600">High leverage offered by brokers (e.g., 50:1, 100:1), using borrowed capital</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4 md:p-6 font-medium text-gray-800">Complexity</td>
+                            <td class="p-4 md:p-6 text-gray-600">Higher complexity due to multiple variables (strike, expiration, volatility)</td>
+                            <td class="p-4 md:p-6 text-gray-600">Conceptually simpler (buy/sell pairs), but analysis can be complex</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4 md:p-6 font-medium text-gray-800">Maximum Risk (for buyers)</td>
+                            <td class="p-4 md:p-6 text-gray-600">Limited to the premium paid for the option</td>
+                            <td class="p-4 md:p-6 text-gray-600">Can exceed initial deposit due to high leverage</td>
+                        </tr>
+                         <tr class="hover:bg-gray-50">
+                            <td class="p-4 md:p-6 font-medium text-gray-800">Regulation</td>
+                            <td class="p-4 md:p-6 text-gray-600">Highly regulated by bodies like the SEC (in the US)</td>
+                            <td class="p-4 md:p-6 text-gray-600">Less centralized regulation, varies by country</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="risk" class="mt-16 md:mt-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Risk & Reward Visualized</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-gray-600">Profit and loss can be abstract concepts. This interactive chart helps visualize the potential outcomes for basic trading strategies. Select a scenario from the dropdown to see how its risk/reward profile changes. This is a powerful way to understand the core difference in risk exposure between buying an option and taking a leveraged forex position.</p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-white p-4 sm:p-6 md:p-8 rounded-lg shadow-md">
+                <div class="flex flex-col sm:flex-row justify-center items-center mb-6">
+                    <label for="scenario-select" class="block text-md font-medium text-gray-700 mb-2 sm:mb-0 sm:mr-4">Select a Scenario:</label>
+                    <select id="scenario-select" class="mt-1 block w-full sm:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md shadow-sm">
+                        <option value="call-option" selected>Buy a Call Option</option>
+                        <option value="put-option">Buy a Put Option</option>
+                        <option value="long-forex">Long (Buy) a Forex Pair</option>
+                        <option value="short-forex">Short (Sell) a Forex Pair</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="riskRewardChart"></canvas>
+                </div>
+                <div id="scenario-explanation" class="mt-6 text-center text-gray-600 max-w-2xl mx-auto"></div>
+            </div>
+        </section>
+        
+        <section id="next-steps" class="mt-16 md:mt-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Your Path to Getting Started</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-gray-600">Ready to take the next step? Trading successfully requires a structured approach. The path below outlines the key stages every new trader should follow, from building a strong educational foundation to practicing in a risk-free environment before committing real capital.</p>
+            </div>
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-center items-center gap-4 md:gap-0">
+                <div class="step-card flex items-center p-4">
+                    <div class="flex-shrink-0 bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">1</div>
+                    <div class="ml-4">
+                        <h3 class="font-semibold text-lg text-gray-800">Education</h3>
+                        <p class="text-gray-600">Deepen your knowledge. Read books, take courses, and understand market analysis.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block h-px w-16 bg-gray-300"></div>
+                <div class="step-card flex items-center p-4">
+                    <div class="flex-shrink-0 bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">2</div>
+                    <div class="ml-4">
+                        <h3 class="font-semibold text-lg text-gray-800">Choose a Broker</h3>
+                        <p class="text-gray-600">Select a reputable broker that fits your trading style, considering fees and platform.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block h-px w-16 bg-gray-300"></div>
+                <div class="step-card flex items-center p-4">
+                    <div class="flex-shrink-0 bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">3</div>
+                    <div class="ml-4">
+                        <h3 class="font-semibold text-lg text-gray-800">Paper Trading</h3>
+                        <p class="text-gray-600">Practice with a demo account. Test your strategies without risking real money.</p>
+                    </div>
+                </div>
+                <div class="hidden md:block h-px w-16 bg-gray-300"></div>
+                 <div class="step-card flex items-center p-4">
+                    <div class="flex-shrink-0 bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">4</div>
+                    <div class="ml-4">
+                        <h3 class="font-semibold text-lg text-gray-800">Start Small</h3>
+                        <p class="text-gray-600">When you go live, begin with a small amount of capital you can afford to lose.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="glossary" class="mt-16 md:mt-24 scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">Trading Glossary</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-gray-600">The world of trading is filled with jargon. Use this searchable glossary to quickly look up key terms from both options and forex markets. Just start typing in the search box to filter the list.</p>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <input type="text" id="glossary-search" placeholder="Search for a term..." class="w-full p-3 mb-6 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                <div id="glossary-list" class="space-y-4">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-16 md:mt-24">
+        <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Trading Research Hub. For educational purposes only. Trading involves risk.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const tabs = {
+                options: document.getElementById('tab-options'),
+                forex: document.getElementById('tab-forex')
+            };
+            const contents = {
+                options: document.getElementById('content-options'),
+                forex: document.getElementById('content-forex')
+            };
+
+            tabs.options.addEventListener('click', () => showTab('options'));
+            tabs.forex.addEventListener('click', () => showTab('forex'));
+
+            function showTab(tabName) {
+                if (tabName === 'options') {
+                    tabs.options.classList.add('text-indigo-600', 'border-indigo-600');
+                    tabs.options.classList.remove('text-gray-500');
+                    tabs.forex.classList.remove('text-indigo-600', 'border-indigo-600');
+                    tabs.forex.classList.add('text-gray-500');
+                    contents.options.classList.remove('hidden');
+                    contents.forex.classList.add('hidden');
+                } else {
+                    tabs.forex.classList.add('text-indigo-600', 'border-indigo-600');
+                    tabs.forex.classList.remove('text-gray-500');
+                    tabs.options.classList.remove('text-indigo-600', 'border-indigo-600');
+                    tabs.options.classList.add('text-gray-500');
+                    contents.forex.classList.remove('hidden');
+                    contents.options.classList.add('hidden');
+                }
+            }
+
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('span');
+                    
+                    const isOpen = content.classList.contains('open');
+                    
+                    document.querySelectorAll('.accordion-content.open').forEach(openContent => {
+                        openContent.classList.remove('open');
+                        openContent.previousElementSibling.querySelector('span').innerHTML = '&#43;';
+                        openContent.previousElementSibling.querySelector('span').classList.remove('rotate-45');
+                    });
+                    
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        icon.innerHTML = '&#8722;';
+                    }
+                });
+            });
+
+            const riskRewardData = {
+                'call-option': {
+                    label: 'Profit/Loss',
+                    data: [-10, -10, -10, -10, -10, -10, 0, 10, 20, 30, 40],
+                    explanation: 'For a call option buyer, the maximum loss is fixed at the premium paid (here, -$10). The potential profit is theoretically unlimited as the underlying asset price rises.'
+                },
+                'put-option': {
+                    label: 'Profit/Loss',
+                    data: [40, 30, 20, 10, 0, -10, -10, -10, -10, -10, -10],
+                     explanation: 'For a put option buyer, the maximum loss is also fixed at the premium paid (-$10). Profit increases as the underlying asset price falls, but is capped if the price drops to zero.'
+                },
+                'long-forex': {
+                    label: 'Profit/Loss',
+                    data: [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50],
+                    explanation: 'A long (buy) position in forex has a linear risk/reward profile. Profits and losses increase in a straight line as the exchange rate moves. Losses can exceed the initial margin.'
+                },
+                'short-forex': {
+                    label: 'Profit/Loss',
+                    data: [50, 40, 30, 20, 10, 0, -10, -20, -30, -40, -50],
+                    explanation: 'A short (sell) position in forex also has a linear profile. Profit is made when the exchange rate falls. As with a long position, losses are theoretically unlimited if the rate rises.'
+                }
+            };
+            const chartLabels = ['-5%', '-4%', '-3%', '-2%', '-1%', 'Start', '+1%', '+2%', '+3%', '+4%', '+5%'];
+            const scenarioSelect = document.getElementById('scenario-select');
+            const scenarioExplanation = document.getElementById('scenario-explanation');
+            const ctx = document.getElementById('riskRewardChart').getContext('2d');
+
+            let riskRewardChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: 'Profit/Loss',
+                        data: riskRewardData['call-option'].data,
+                        borderColor: 'rgb(79, 70, 229)',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.1,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Profit / Loss ($)'
+                            },
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Change in Underlying Asset Price'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `P/L: $${context.parsed.y}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            function updateChart() {
+                const selectedScenario = scenarioSelect.value;
+                riskRewardChart.data.datasets[0].data = riskRewardData[selectedScenario].data;
+                scenarioExplanation.textContent = riskRewardData[selectedScenario].explanation;
+                riskRewardChart.update();
+            }
+
+            scenarioSelect.addEventListener('change', updateChart);
+            updateChart();
+
+            const glossaryData = [
+                { term: 'Ask Price', definition: 'The price at which a seller is willing to sell. In Forex, it\'s the price to buy the base currency.' },
+                { term: 'At the Money (ATM)', definition: 'An option is at-the-money if its strike price is identical to the current market price of the underlying asset.' },
+                { term: 'Bear Market', definition: 'A market condition where prices of securities are falling, and widespread pessimism causes the negative sentiment to be self-sustaining.' },
+                { term: 'Bid Price', definition: 'The price at which a buyer is willing to buy. In Forex, it\'s the price to sell the base currency.' },
+                { term: 'Bull Market', definition: 'A market condition where prices of securities are rising or are expected to rise.' },
+                { term: 'Call Option', definition: 'A financial contract giving the option buyer the right, but not the obligation, to buy a stock at a specified price within a specific time period.' },
+                { term: 'Currency Pair', definition: 'The quotation of two different currencies, with the value of one currency being quoted against the other.' },
+                { term: 'Derivative', definition: 'A financial security with a value that is reliant upon or derived from an underlying asset or group of assets.' },
+                { term: 'Expiration Date', definition: 'The last day that an options or futures contract is valid.' },
+                { term: 'In the Money (ITM)', definition: 'An option that possesses intrinsic value. A call is ITM if the stock price is above the strike; a put is ITM if the stock price is below the strike.' },
+                { term: 'Leverage', definition: 'The use of borrowed capital to increase the potential return of an investment. In forex, it can magnify both profits and losses.' },
+                { term: 'Liquidity', definition: 'The degree to which an asset can be quickly bought or sold in the market without affecting the asset\'s price.' },
+                { term: 'Out of the Money (OTM)', definition: 'An option with no intrinsic value. A call is OTM if the stock price is below the strike; a put is OTM if the stock price is above the strike.' },
+                { term: 'Pip (Percentage in Point)', definition: 'The smallest price move that a given exchange rate can make based on market convention.' },
+                { term: 'Premium', definition: 'The total cost of an option. It is the price the option buyer pays to the option seller.' },
+                { term: 'Put Option', definition: 'A financial contract giving the option buyer the right, but not the obligation, to sell a stock at a specified price within a specific time period.' },
+                { term: 'Spread', definition: 'The difference between the bid (sell) and ask (buy) price of a security or asset.' },
+                { term: 'Strike Price', definition: 'The price at which the owner of an option can buy (call) or sell (put) the underlying security.' },
+                { term: 'Volatility', definition: 'A statistical measure of the dispersion of returns for a given security or market index. In options, it\'s a key component of premium pricing.' },
+            ];
+
+            const glossaryList = document.getElementById('glossary-list');
+            const glossarySearch = document.getElementById('glossary-search');
+
+            function renderGlossary(filter = '') {
+                glossaryList.innerHTML = '';
+                const filteredData = glossaryData.filter(item => 
+                    item.term.toLowerCase().includes(filter.toLowerCase()) || 
+                    item.definition.toLowerCase().includes(filter.toLowerCase())
+                );
+                
+                if (filteredData.length === 0) {
+                     glossaryList.innerHTML = `<p class="text-gray-500">No terms found.</p>`;
+                     return;
+                }
+
+                filteredData.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-white p-4 rounded-lg shadow-sm';
+                    div.innerHTML = `
+                        <h4 class="font-semibold text-gray-800">${item.term}</h4>
+                        <p class="text-gray-600 mt-1">${item.definition}</p>
+                    `;
+                    glossaryList.appendChild(div);
+                });
+            }
+
+            glossarySearch.addEventListener('input', (e) => {
+                renderGlossary(e.target.value);
+            });
+            renderGlossary();
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
